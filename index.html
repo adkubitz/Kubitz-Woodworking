@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubitz's Kuttingboards & More — Handcrafted in Abilene, Texas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0A0400;
+      color: #F7EDD8;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.022;
+    }
+
+    /* Nav */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(10, 4, 0, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(198,123,46,0.1);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { height: 52px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-link {
+      font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(237,217,181,0.75); text-decoration: none;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link:focus-visible { color: #C67B2E; }
+    .nav-cta {
+      font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.6rem 1.4rem; background: #C67B2E;
+      color: #0A0400; text-decoration: none; border-radius: 2px;
+      box-shadow: 0 2px 16px rgba(198,123,46,0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: #D4943E; transform: translateY(-1px); box-shadow: 0 4px 22px rgba(198,123,46,0.45); }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* Hero — fills exactly the viewport */
+    #hero {
+      height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 0 2rem;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 48%, rgba(140,65,10,0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 110% 50% at 50% 100%, rgba(30,10,2,0.9) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(60,22,4,0.35) 0%, transparent 50%),
+        #0A0400;
+    }
+    .hero-noise {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      opacity: 0.45;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(198,123,46,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -54%); pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .hero-logo-frame {
+      width: 270px; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 0 90px rgba(198,123,46,0.22), 0 24px 70px rgba(0,0,0,0.75), 0 0 0 1px rgba(198,123,46,0.18);
+      animation: float 7s ease-in-out infinite;
+    }
+    .hero-logo-frame img { width: 100%; display: block; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-9px); }
+    }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.32em;
+      text-transform: uppercase; color: #C67B2E; margin-top: 2rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: clamp(2rem, 4.5vw, 3.4rem); color: #F7EDD8;
+      letter-spacing: -0.025em; line-height: 1.22; margin-top: 0.65rem;
+    }
+    .hero-sub {
+      font-size: 0.9rem; line-height: 1.8; color: rgba(247,237,216,0.55);
+      max-width: 430px; margin-top: 0.85rem;
+    }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2.2rem;
+    }
+    .btn-solid {
+      display: inline-block; text-decoration: none;
+      font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #0A0400;
+      padding: 0.9rem 2.2rem; background: #C67B2E; border-radius: 2px;
+      box-shadow: 0 4px 22px rgba(198,123,46,0.38), 0 1px 4px rgba(0,0,0,0.5);
+      transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+    .btn-solid:hover  { background: #D4943E; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(198,123,46,0.48); }
+    .btn-solid:active { transform: translateY(0); }
+    .btn-outline {
+      display: inline-block; text-decoration: none;
+      font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: rgba(237,217,181,0.85);
+      padding: 0.9rem 2.2rem; border: 1px solid rgba(237,217,181,0.22); border-radius: 2px;
+      transition: border-color 0.22s, color 0.22s, background 0.22s, transform 0.22s;
+    }
+    .btn-outline:hover  { border-color: rgba(198,123,46,0.55); color: #C67B2E; background: rgba(198,123,46,0.06); transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-logo-frame { width: 210px; }
+      .hero-headline { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="Home">
+      <img src="brand_assets/Logo.png" alt="Kubitz's Kuttingboards & More" class="nav-logo" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"           class="nav-link">Home</a>
+      <a href="tables-desks.html"   class="nav-link">Tables &amp; Desks</a>
+      <a href="cutting-boards.html" class="nav-link">Cutting Boards</a>
+      <a href="home-decor.html"     class="nav-link">Home Decor</a>
+      <a href="mailto:adkubitz@yahoo.com" class="nav-cta">Custom Order</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-noise"  aria-hidden="true"></div>
+  <div class="hero-glow"   aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-logo-frame">
+      <img src="brand_assets/Logo.png" alt="Kubitz's Kuttingboards & More — Abilene, Texas" />
+    </div>
+    <p class="hero-eyebrow">Handcrafted in Abilene, Texas</p>
+    <h1 class="hero-headline">Where Every Grain<br>Tells a Story</h1>
+    <p class="hero-sub">End-grain cutting boards, live-edge tables &amp; unique wood pieces — built to last generations, made right here in West Texas.</p>
+    <div class="hero-btns">
+      <a href="cutting-boards.html" class="btn-solid">See Our Work</a>
+      <a href="mailto:adkubitz@yahoo.com" class="btn-outline">Custom Orders</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

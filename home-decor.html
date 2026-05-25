@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Decor — Kubitz's Kuttingboards & More</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0A0400; color: #F7EDD8; overflow-x: hidden; }
+
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.022;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,4,0,0.95); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(198,123,46,0.12);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { height: 52px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-link {
+      font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(237,217,181,0.65); text-decoration: none;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: #C67B2E; }
+    .nav-cta {
+      font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.6rem 1.4rem; background: #C67B2E;
+      color: #0A0400; text-decoration: none; border-radius: 2px;
+      box-shadow: 0 2px 16px rgba(198,123,46,0.35);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: #D4943E; transform: translateY(-1px); }
+
+    .page-header {
+      padding: 5rem 2.5rem 4rem;
+      background:
+        radial-gradient(ellipse 80% 100% at 50% 0%, rgba(100,50,8,0.3) 0%, transparent 60%),
+        #0A0400;
+      border-bottom: 1px solid rgba(198,123,46,0.1);
+      text-align: center;
+    }
+    .page-eyebrow {
+      font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: #C67B2E; display: block; margin-bottom: 0.8rem;
+    }
+    .page-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem); color: #F7EDD8;
+      letter-spacing: -0.03em; line-height: 1.15;
+    }
+    .page-rule {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, transparent, #C67B2E, transparent);
+      margin: 1.4rem auto 0;
+    }
+
+    .grid-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 4rem 2.5rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pcard {
+      display: block; text-decoration: none;
+      background: #130701; border: 1px solid rgba(198,123,46,0.1); border-radius: 3px;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s, border-color 0.32s;
+    }
+    .pcard:hover { transform: translateY(-7px); box-shadow: 0 22px 65px rgba(0,0,0,0.65), 0 4px 22px rgba(198,123,46,0.18); border-color: rgba(198,123,46,0.32); }
+    .pcard:focus-visible { outline: 2px solid #C67B2E; outline-offset: 2px; }
+    .pcard__img { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+    .pcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .pcard:hover .pcard__img img { transform: scale(1.07); }
+    .pcard__veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,4,0,0.88) 0%, rgba(10,4,0,0.15) 45%, transparent 100%);
+      opacity: 0; transition: opacity 0.32s;
+      display: flex; align-items: flex-end; padding: 1.1rem;
+    }
+    .pcard:hover .pcard__veil { opacity: 1; }
+    .pcard__veil-btn {
+      font-family: 'Cinzel', serif; font-size: 0.56rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #EDD9B5;
+      padding: 0.35rem 0.85rem; border: 1px solid rgba(237,217,181,0.35); border-radius: 2px;
+    }
+    .pcard__body { padding: 1.15rem 1.25rem 1.4rem; }
+    .pcard__name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #F7EDD8; margin-bottom: 0.3rem; }
+    .pcard__desc { font-size: 0.78rem; line-height: 1.65; color: rgba(247,237,216,0.48); }
+
+    footer {
+      background: #060200; border-top: 1px solid rgba(198,123,46,0.1);
+      padding: 2.5rem 2.5rem;
+    }
+    .foot-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    .foot-copy {
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(237,217,181,0.28); line-height: 1.7;
+    }
+    .foot-link {
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(237,217,181,0.4); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .foot-link:hover { color: #C67B2E; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .grid-section { grid-template-columns: 1fr; padding: 3rem 1.25rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="Home">
+      <img src="brand_assets/Logo.png" alt="Kubitz's Kuttingboards & More" class="nav-logo" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"           class="nav-link">Home</a>
+      <a href="tables-desks.html"   class="nav-link">Tables &amp; Desks</a>
+      <a href="cutting-boards.html" class="nav-link">Cutting Boards</a>
+      <a href="home-decor.html"     class="nav-link active">Home Decor</a>
+      <a href="mailto:adkubitz@yahoo.com" class="nav-cta">Custom Order</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="page-eyebrow">Unique Wood Pieces</span>
+  <h1 class="page-title">Home Decor</h1>
+  <div class="page-rule"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="grid-section" role="main">
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Paddleboard Charcuterie Board" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/1.png" alt="Long Paddle Charcuterie Serving Board" loading="eager" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Paddleboard Charcuterie</p>
+      <p class="pcard__desc">Long walnut paddle board with handle. Perfect for a full charcuterie spread or artisan bread service.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Decorative Crosses & Keepsake Boxes" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/2.png" alt="Decorative Wood Crosses and Keepsake Boxes" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Decorative Crosses &amp; Keepsake Boxes</p>
+      <p class="pcard__desc">Freestanding decorative crosses in contrasting hardwoods, paired with small hinged keepsake boxes. Meaningful gifts, beautifully made.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Hardwood Serving Tray" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/3.png" alt="Hardwood Serving Tray with Handles" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Hardwood Serving Tray</p>
+      <p class="pcard__desc">Live-edge inspired tray with integrated iron handles. Equally at home on a coffee table or a bar cart.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Wood-Handle Bottle Openers" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/4.png" alt="Turned Wood Handle Bottle Openers" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Turned Wood Bottle Openers</p>
+      <p class="pcard__desc">Hand-turned handles in walnut, maple, and olive wood. A practical gift that shows off the beauty of the grain.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Hardwood Cheese Knife Set" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/5.png" alt="Hardwood Handle Cheese Knife Set" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Hardwood Cheese Knife Set</p>
+      <p class="pcard__desc">Four-piece cheese knife set with hand-turned hardwood handles. Pairs perfectly with any of our serving boards.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Diamond Wine Rack" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/6.png" alt="Diamond-Pattern Tabletop Wine Rack" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Diamond Wine Rack</p>
+      <p class="pcard__desc">Geometric diamond-pattern rack holds up to 8 bottles. A sculptural piece that looks as good as it's functional.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Folding Wine Rack" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/7.png" alt="X-Frame Folding Hardwood Wine Rack" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Folding Wine Rack</p>
+      <p class="pcard__desc">Collapsible X-frame design in solid hardwood. Holds 6 bottles and folds flat for easy storage — a great host gift.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Walnut Keepsake Box" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/Box.png" alt="Walnut Keepsake Box with Fitted Compartments" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Walnut Keepsake Box</p>
+      <p class="pcard__desc">Rich walnut box with fitted interior compartments and antique brass hardware. Built to hold what matters most.</p>
+    </div>
+  </a>
+
+  <a href="mailto:adkubitz@yahoo.com?subject=Inquiry: Small Folding Wine Rack" class="pcard">
+    <div class="pcard__img">
+      <img src="Miscellaneous/Wine%20Rack%201.png" alt="Small Folding Wood Wine Rack" loading="lazy" />
+      <div class="pcard__veil"><span class="pcard__veil-btn">Inquire</span></div>
+    </div>
+    <div class="pcard__body">
+      <p class="pcard__name">Compact Folding Wine Rack</p>
+      <p class="pcard__desc">Smaller X-frame rack, perfect for a countertop or bar. Holds 4 bottles and collapses for storage.</p>
+    </div>
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <img src="brand_assets/Logo.png" alt="Kubitz's Kuttingboards & More" style="height:52px; opacity:0.7;" />
+    <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+      <a href="tables-desks.html"   class="foot-link">Tables &amp; Desks</a>
+      <a href="cutting-boards.html" class="foot-link">Cutting Boards</a>
+      <a href="home-decor.html"     class="foot-link">Home Decor</a>
+      <a href="mailto:adkubitz@yahoo.com" class="foot-link">adkubitz@yahoo.com</a>
+    </div>
+    <p class="foot-copy">© 2025 Kubitz's Kuttingboards &amp; More<br>Abilene, Texas</p>
+  </div>
+</footer>
+
+</body>
+</html>
